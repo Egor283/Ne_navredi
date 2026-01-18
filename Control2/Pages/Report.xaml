@@ -1,0 +1,44 @@
+﻿<Page x:Class="Control2.Pages.Report"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Control2.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Отчёт">
+
+    <Grid>
+        <StackPanel Name="MainSp">
+            <GroupBox Header="Клиент">
+                <StackPanel Orientation="Horizontal">
+                    <ComboBox Name="ClientCb" Width="200" DisplayMemberPath="fio" SelectionChanged="ClientCb_SelectionChanged"/>
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Телефон">
+                <StackPanel Orientation="Horizontal">
+                    <TextBox Name="PhoneTb"/>
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Период">
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="С"/>
+                    <DatePicker Name="SDp" SelectedDateChanged="SDp_SelectedDateChanged"/>
+                    <Label Content="по"/>
+                    <DatePicker Name="PDp" SelectedDateChanged="PDp_SelectedDateChanged"/>
+                </StackPanel>
+            </GroupBox>
+            <DataGrid Name="ServiceDg" AutoGenerateColumns="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Name" Binding="{Binding Service.name}"/>
+                    <DataGridTextColumn Header="Price" Binding="{Binding Service.price}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <GroupBox Header="Финальная цена">
+                <TextBox IsEnabled="False" Name="ScoreLb"/>
+            </GroupBox>
+            <Button Content="Сохранение в Pdf" Name="SoxBtn" Click="SoxBtn_Click"/>
+            <Button Content="Сохранение в Csv" Name="CsvBtn" Click="CsvBtn_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

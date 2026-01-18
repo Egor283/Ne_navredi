@@ -1,0 +1,24 @@
+﻿<Page x:Class="Control2.Pages.Auth"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Control2.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Авторизация">
+    <ScrollViewer>
+        <StackPanel>
+        <Label Content="Логин"/>
+        <TextBox Name="LogTb"/>
+        <Label Content="Пароль"/>
+        <PasswordBox Name="PasTb"/>
+        <Button Name="OkBtn" Click="OkBtn_Click" Content="Авторизоваться" Width="100"/>
+        <Slider Name="MainSlider" Maximum="700" Minimum="0" Width="700" Visibility="Hidden" ValueChanged="MainSlider_ValueChanged"/>
+        <Canvas Visibility="Hidden" Name="Can" Height="465" Width="700">
+            <Image Source="/Assets/fon.jpg"/>
+            <Image Source="/Assets/frag1.png" Canvas.Top="220" Name="Frog" Height="110"/>
+        </Canvas>
+    </StackPanel>
+    </ScrollViewer>
+</Page>

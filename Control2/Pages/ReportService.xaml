@@ -1,0 +1,38 @@
+﻿<Page x:Class="Control2.Pages.ReportService"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+      xmlns:local="clr-namespace:Control2.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Отчёт по услугам">
+    <StackPanel Name="MainSp">
+            <Button Name="FedBtn" Content="Федеральный реестр" Width="Auto" Click="FedBtn_Click"/>
+            <GroupBox Header="Период">
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="От"/>
+                    <DatePicker Name="OtDp"/>
+                    <Label Content="до"/>
+                    <DatePicker Name="DoDp"/>
+                </StackPanel>
+            </GroupBox>
+            <Button Content="Показать график" Name="VeiwGrafBtn" Click="VeiwGrafBtn_Click"/>
+            <Button Content="Показать таблицу" Name="VeiwTabBtn" Click="VeiwTabBtn_Click"/>
+            <Button Content="Сохранить график" Name="SaveGrafBtn" Click="SaveGrafBtn_Click"/>
+            <Button Content="Сохранить таблицу" Name="SaveTabBtn" Click="SaveTabBtn_Click"/>
+        <Button Content="Сохранить график и таблицу" Name="SaveTabGrafBtn" Click="SaveTabGrafBtn_Click"/>
+    <ScrollViewer Height="400">
+        <StackPanel Name="Sp">
+                <lvc:CartesianChart Name="Chart" Visibility="Collapsed" Height="100"/>
+                <DataGrid Visibility="Collapsed" Name="Dg" AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding date}"/>
+                        <DataGridTextColumn Header="Количество" Binding="{Binding count}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+        </StackPanel>
+    </ScrollViewer>
+    </StackPanel>
+</Page>
